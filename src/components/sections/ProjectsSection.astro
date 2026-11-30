@@ -1,0 +1,404 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import Technologie from "../Technologie.astro";
+import BtnIcon from "../BtnIcon.astro";
+import { LinkArrow, Code, Arrow } from "@/assets/icons.astro";
+
+const sectionHeader = {
+    rotule: "Experiencia aplicada",
+    title: "Mis Proyectos",
+    description: "Sistemas construidos<br />para necesidades reales.",
+};
+
+const projectsCollection = (await getCollection("projects")).sort(
+    (a, b) => a.data.spot - b.data.spot,
+);
+---
+
+<Section
+    sectionId="ProjectsSection"
+    header={sectionHeader}
+    reverseBackground
+> 
+    <section class="projects-carousel embla">
+        <div class="projects-carousel__viewport embla__viewport scrollbar">                       
+            <div class="projects-carousel__container embla__container">
+                    {projectsCollection.map(
+                        ({ data: project, body: projectBody }) => (
+                            <div class={`project-card card embla__slide spot-${project.spot}`}>
+                                <div class="card__tag">
+                                    <p class="card__rol">{project.tag.rol}</p>
+                                    <span class="card__year">
+                                        {project.tag.year}
+                                    </span>
+                                </div>
+                                <section class="card__carousel">
+                                    <div class="embla">
+                                        <div class="embla__viewport">
+                                            <div class="embla__container">
+                                                <Image
+                                                    src={project.images[0]}
+                                                    alt="a"
+                                                    width={400}
+                                                    height={200}
+                                                />
+                                            </div>
+                                        </div>
+                                        <button class="carousel-btn embla__prev">
+                                            <Image src={Arrow} alt="Arrow icon" />
+                                        </button>
+                                        <button class="carousel-btn embla__next">
+                                            <Image src={Arrow} alt="Arrow icon" />
+                                        </button>
+                                    </div>
+                                    <ul class="card__technologies">
+                                        {project.stack.map((technologie) => {
+                                            const technologieName =
+                                                technologie as TechnologieType;
+                                            return (
+                                                <Technologie
+                                                    className="circle-icon"
+                                                    name={technologieName}
+                                                    onlyIcon
+                                                />
+                                            );
+                                        })}
+                                    </ul>
+                                </section>
+                                <div class="card__data">
+                                    <header class="card__header">
+                                        <h2 class="card__title">
+                                            {project.data.title}
+                                        </h2>
+                                        <div class="card__buttons">
+                                            <BtnIcon
+                                                tooltip={
+                                                    project.data.repo
+                                                        ? "Ver Repositorio"
+                                                        : "Repositorio no disponible"
+                                                }
+                                                href={project.data.repo}
+                                                icon={Code}
+                                                loading="lazy"
+                                                disabled={
+                                                    !Boolean(project.data.repo)
+                                                }
+                                            />
+                                            <BtnIcon
+                                                tooltip={
+                                                    project.data.demo
+                                                        ? "Ver Demo"
+                                                        : "Demo no disponible"
+                                                }
+                                                href={project.data.demo}
+                                                icon={LinkArrow}
+                                                loading="lazy"
+                                                disabled={
+                                                    !Boolean(project.data.demo)
+                                                }
+                                            />
+                                        </div>
+                                    </header>
+                                    <div class="card__labels scrollbar scrollbar-x embla__viewport" data-no-drag>
+                                        <ul class="embla__container">
+                                            {project.data.labels.map((label) => (
+                                                <li class="label">{label}</li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="card__description scrollbar">
+                                    <p>{projectBody}</p>
+                                </div>
+                            </div>
+                        ),
+                    )}
+            </div>            
+        </div>
+        <div class="projects-carousel__buttons">
+            <button class="projects-carousel__prev btn btn-icon embla__prev tooltip tooltip-xl" data-tooltip="Anterior">
+                <Image src={Arrow} alt="Arrow Icon" />
+            </button>
+            <button class="projects-carousel__next btn btn-icon embla__next tooltip tooltip-xl" data-tooltip="Siguiente">
+                <Image src={Arrow} alt="Arrow Icon" />
+            </button>
+        </div>
+    </section>
+</Section>
+
+<style is:global>    
+    #ProjectsSection .content {                
+        justify-content: start;
+        align-items: start;
+        flex: 1;
+        min-height: 0;
+    }
+
+    #ProjectsSection {
+        padding-bottom: 0.75rem;
+        gap: 3.5rem;    
+
+        .projects-carousel.embla {
+            display: flex;            
+            flex-direction: column-reverse;
+            justify-content: center;
+            align-items: end;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            --slide-spacing: 1.25rem;
+
+            .projects-carousel__buttons {
+                display: flex;
+                flex-direction: row;
+                gap: 0.25rem;
+                position: absolute;
+                top: -3rem;
+
+                .btn {
+                    padding: 1.25rem;
+                    width: 2rem;
+                    height: 2rem;
+                    border-radius: 100%;                    
+                }
+
+                .projects-carousel__prev img {
+                    transform: rotate(-90deg);
+                }
+
+                .projects-carousel__next img {
+                    transform: rotate(90deg);
+                }
+            }
+
+            .projects-carousel__container.embla__container {
+                padding: 0.2rem 1rem;
+                /* margin-left: calc(var(--slide-spacing) * -1); Renders -10px */
+                cursor: default;
+                opacity: 1;
+
+                .embla__slide {
+                    flex: 0 0 32.8%;
+                    margin-left: var(--slide-spacing);
+                }
+
+                .embla__slide.spot-1 {
+                    margin-left: 0;
+                }
+            }
+        }
+
+        .project-card {
+            padding: 1rem 1.75rem;
+            gap: 0.85rem;            
+            width: 0;
+            height: 31rem;
+            box-sizing: border-box;
+            cursor: default;
+            background-color: color-mix(in srgb, var(--secondary-color) 50%, transparent);
+            backdrop-filter: blur(4px);
+
+            .card__tag {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                letter-spacing: 0.25rem;
+                text-transform: uppercase;
+                font-size: 0.68rem;
+                font-weight: 200;
+                color: var(--text-color);
+            }
+
+            .card__carousel {
+                position: relative;
+                height: 11rem;
+                border: 1px solid var(--border-color);
+                border-radius: 1rem;
+
+                .embla {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    position: relative;
+                    height: 100%;
+
+                    .embla__viewport {
+                        height: 100%;
+
+                        .embla__container {
+                            height: 100%;
+                            
+                            img {
+                                width: 100%;
+                                height: 100%;
+                            }
+                        }
+                    }
+
+                    .carousel-btn {
+                        position: absolute;                        
+                        padding: 0;
+                        opacity: 25%;
+                        border: none;
+                        background-color: transparent;
+                    }
+
+                    .embla__prev {
+                        left: 20px;
+
+                        img {
+                            transform: rotate(-90deg);
+                        }
+                    }
+
+                    .embla__next {
+                        right: 20px;
+
+                        img {
+                            transform: rotate(90deg);
+                        }
+                    }
+                }                
+            }
+
+            .card__technologies {
+                display: flex;
+                flex-direction: row;                                
+                position: absolute;
+                bottom: -0.6rem;
+
+                .circle-icon {
+                    --width: 2.4rem;
+                    width: var(--width);
+                    height: var(--width);                    
+                    isolation: isolate;                    
+                    border: 1px solid rgba(243, 243, 243, 0.25);
+                    border-radius: 100%;
+                    background-color: var(--secondary-color);
+                    pointer-events: all;
+                    transition: all 250ms ease-in-out;                    
+
+                    img {
+                        width: 60%;
+                        height: 60%;
+                        opacity: 65%;
+                    }
+                }
+
+                .circle-icon + .circle-icon {
+                    margin-left: -1rem;
+                }    
+                
+                .circle-icon:hover {
+                    transform: translateY(-10px);
+                    background-color: var(--hover-color);
+                    border-color: var(--hover-accent-border-color);
+                    box-shadow: 1px 1px 0px 1px var(--accent-color);
+
+                    img {
+                        opacity: 85%;
+                    }
+                }
+            }
+
+            .card__technologies:hover .circle-icon {
+                margin-left: -0.75rem;
+            }
+
+            .card__data {
+                display: flex;
+                flex-direction: column;
+                gap: 0.5rem;
+
+                .card__header {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    .card__title {
+                        color: var(--text-color);
+                        font-size: 1.4rem;
+                        font-weight: 500;
+                    }
+                    
+                    .card__buttons {
+                        display: flex;
+                        flex-direction: row;
+                        gap: 0.25rem;
+
+                        .btn-icon {       
+                            padding: 0.4rem 0.7rem;                              
+                            width: 1rem;
+                            border-radius: 0.9rem;
+                            font-size: 0.7rem;
+                        }
+                    }
+                }
+
+                .card__labels {
+                    
+                    .embla__container {
+                        gap: 0.5rem;
+                        opacity: 100%;
+                    }
+                }
+            }
+
+            .card__description {
+                margin-top: 0.05rem;
+                font-size: 0.9rem;
+                font-weight: 200;
+                text-align: justify;                
+            }
+        }
+
+        .project-card:hover {
+            background-color: var(--secondary-color);
+        }
+    }
+</style>
+
+<script>
+import EmblaCarousel from 'embla-carousel'
+import AutoPlay from 'embla-carousel-autoplay'
+
+// Projects carousel
+const wrapperNode = document.querySelector('.projects-carousel.embla') as Element
+const viewportNode = wrapperNode.querySelector('.projects-carousel__viewport.embla__viewport') as HTMLElement
+const prevButtonNode = wrapperNode.querySelector('.projects-carousel__prev')
+const nextButtonNode = wrapperNode.querySelector('.projects-carousel__next')
+
+const emblaApi = EmblaCarousel(
+    viewportNode, 
+    { 
+        loop: false, 
+        align: "start", 
+        watchDrag: (_api, evt) => {
+          const target = evt.target as Element | null
+          return !target?.closest('[data-no-drag]')
+        }  
+    }, 
+    [AutoPlay({
+        active: true, 
+        delay: 15000,
+        stopOnInteraction: false,
+        stopOnMouseEnter: true
+    })]
+)
+emblaApi.plugins().autoplay?.play()
+
+prevButtonNode?.addEventListener('click', () => emblaApi.scrollPrev())
+nextButtonNode?.addEventListener('click', () => emblaApi.scrollNext())
+
+// Labels carousel
+const labelViewportNodes = document.querySelectorAll('.project-card .card__labels.embla__viewport')
+console.log(labelViewportNodes)
+labelViewportNodes.forEach(node => {
+    const viewportNode = node as HTMLElement
+    EmblaCarousel(viewportNode, { loop: false, align: "start" })    
+})
+</script>

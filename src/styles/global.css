@@ -1,0 +1,405 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --primary-color: #0F1010;
+    --secondary-color: #151616;
+    --accent-color: #1ADB8E;
+    --text-color: #DFDFDF;
+    --text-secondary-color: #F3F3F3;
+    --button-color: #141414;
+    --hover-color: #222222;
+    --border-color: rgba(243, 243, 243, 0.10);
+    --hover-border-color: rgba(243, 243, 243, 0.25);
+    --hover-accent-border-color: rgba(26, 219, 142, 0.5);
+
+    --scroll-thumb-color: rgb(40, 40, 40);
+    --scroll-thumb-hover-color: rgb(70, 70, 70);
+    --scroll-track-color: rgb(20, 20, 20);
+}
+
+html {
+    background-color: var(--primary-color);
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;
+    font-weight: 300;
+    font-style: normal;
+    color: var(--text-color);
+}
+
+html::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: url(../assets/background.png);
+    background-size: cover;
+    opacity: 50%;
+}
+
+html::-webkit-scrollbar {
+    width: 0.65rem;
+}
+
+html::-webkit-scrollbar-track {
+    background-color: var(--scroll-track-color);
+}
+
+html::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-thumb-color);
+    border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover-color);
+}
+
+body,
+main {
+    margin: 0;
+    height: 100%;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+ul {
+    margin: 0;
+    padding: 0;
+}
+
+li {
+    list-style: none;
+}
+
+img {
+    user-select: none;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+
+/** FONTS */
+
+.font-light {
+    font-weight: 200;
+}
+
+.font-medium {
+    font-weight: 400;
+}
+
+.font-bold {
+    font-weight: 500;
+}
+
+.text-accent {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+
+/** BUTTONS */
+
+.btn {
+    display: flex;
+    flex-direction: row;
+    gap: 0.70rem;
+    align-items: center;
+    background-color: var(--button-color);
+    color: var(--text-color);
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    transition: all 250ms ease-in-out;
+    user-select: none;
+    cursor: pointer;
+    font-family: "Montserrat", sans-serif;
+    font-optical-sizing: auto;    
+    font-style: normal;    
+
+    .icon-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        width: 1.75em;
+        position: relative;
+
+        .icon {
+            width: 100%;
+            transition: all 250ms ease-in-out;
+            pointer-events: none;
+        }
+
+        .icon-hover {
+            position: absolute;
+            opacity: 0;
+        }
+    }
+}
+
+.btn:hover {
+    color: white;
+    background-color: var(--hover-color);
+    border-color: var(--hover-accent-border-color);
+
+    .icon-container {
+        .icon {
+            opacity: 0;
+        }
+
+        .icon-hover {
+            opacity: 100;
+        }
+    }
+}
+
+.btn-icon {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+
+    img {
+        width: 1.6em;
+        pointer-events: none;
+    }
+
+    span {
+        font-weight: 500;
+        font-size: 1.1rem;
+    }
+}
+
+.btn-icon:hover {
+    transform: translateY(-0.25rem);
+}
+
+.btn-disabled,
+.btn-disabled:hover {
+    background-color: rgb(30, 30, 30);
+    border: 1px solid var(--border-color);
+    transform: none;
+    cursor: not-allowed;
+
+    img {
+        opacity: 25%;
+    }
+}
+
+
+/** ANIMATIONS */
+
+/*? Border animation */
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.border-animation {
+    --btn-bg: var(--secondary-color);
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--btn-bg), var(--btn-bg)) padding-box,
+        conic-gradient(from var(--angle),
+            var(--border-color) 0%,
+            transparent 60%,
+            var(--accent-color) 100%,
+            transparent 100%) border-box;
+    animation: rotate-border 5s linear infinite;
+}
+
+.border-animation:hover {
+    background:
+        linear-gradient(var(--hover-color), var(--hover-color)) padding-box,
+        conic-gradient(from var(--angle),
+            var(--border-color) 0%,
+            transparent 60%,
+            var(--accent-color) 100%,
+            transparent 100%) border-box;
+}
+
+@keyframes rotate-border {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/*? Shiny Animation */
+.shiny {
+    background: linear-gradient(135deg,
+            #1ADB8E 25%,
+            rgb(233, 255, 245) 50%,
+            #1ADB8E 75%) 0px 0px / 400% 100%;
+    animation: 6s ease-in-out 0s infinite normal none running shine;
+}
+
+.shiny-text {
+    color: rgba(0, 0, 0, 0) !important;
+    background: linear-gradient(135deg,
+            #1ADB8E 25%,
+            rgb(233, 255, 245) 50%,
+            #1ADB8E 75%) 0px 0px / 400% 100% text;
+    animation: 6s ease-in-out 0s infinite normal none running shine;
+}
+
+@keyframes shine {
+    0% {
+        background-position: 100% center;
+    }
+
+    30%,
+    70% {
+        background-position: 0% center;
+    }
+}
+
+
+/** GENERALS */
+
+.separator {
+    width: 2px;
+    height: 3rem;
+    background-color: var(--border-color);
+}
+
+/*? Scrollbar */
+.scrollbar {
+    overflow-y: auto !important;
+    padding-right: 10px;
+    scrollbar-gutter: stable;
+}
+
+.scrollbar.scrollbar-x {
+    overflow-x: auto !important;
+    padding-bottom: 8px;
+    scrollbar-gutter: stable;
+}
+
+.scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 3px;
+}
+
+.scrollbar::-webkit-scrollbar-track {
+    background: var(--scroll-track-color);
+}
+
+.scrollbar::-webkit-scrollbar-thumb {
+    background: var(--scroll-thumb-color);
+    border-radius: 999px;
+}
+
+.scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--scroll-thumb-hover-color);
+}
+
+/*? Embla Slides */
+.embla__viewport {
+    overflow: hidden;
+    width: 100%;
+    cursor: grab;
+}
+
+.embla__viewport.scrollbar {
+    overflow-x: hidden;
+}
+
+.embla__container {
+    display: flex;
+    touch-action: pan-y pinch-zoom;    
+    opacity: 75%;
+}
+
+.embla__slide {
+    flex: 0 0 5%;
+}
+
+/*? Card */
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 1.25rem;
+    background-color: var(--secondary-color);
+    transition: all 250ms ease-in-out;
+}
+
+.card:hover {
+    cursor: pointer;
+    border-color: var(--accent-color);
+    transform: translate(-2.5px, -2.5px);
+    box-shadow: 4px 4px 1px var(--accent-color);
+    background-color: var(--hover-color);
+}
+
+.card.active {
+    background-color: var(--hover-color);
+    border-color: var(--accent-color);
+    box-shadow: 4px 4px 1px var(--accent-color);
+}
+
+
+/*? Tooltip */
+.tooltip {
+    position: relative;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    /* Center tooltip */
+    bottom: calc(100% + 0.2rem);
+    left: 50%;
+    translate: -50% 1rem;
+    /* --- */
+    padding: 0.4rem 0.7rem;
+    border-radius: 0.5rem;
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: all 500ms ease
+}
+
+.tooltip:hover::after,
+.tooltip:focus-visible::after {
+    opacity: 1;
+    translate: -50% 0;
+}
+
+.tooltip.tooltip-xl::after {
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+/*? Label */
+.label {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    white-space: nowrap;
+    padding: 0.35rem 0.75rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    transition: all 250ms ease-in;
+    font-weight: 300;
+}
+
+.label:hover {
+    background-color: var(--hover-color);
+}

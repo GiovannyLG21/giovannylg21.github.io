@@ -1,0 +1,126 @@
+---
+interface Props {
+    sectionId: string;
+    header: {
+        rotule: string;
+        title: string;
+        description: string;
+    };    
+    contentClass?: string;
+    reverseHeader?: boolean;
+    reverseBackground?: boolean;
+}
+
+const { sectionId, header, contentClass, reverseHeader, reverseBackground } = Astro.props;
+---
+
+<article id={sectionId} class:list={[ "section", reverseBackground && "bg-reverse" ]}>
+    <header class:list={[ "section__header", reverseHeader && "section__header--reverse" ]}>
+        <div class="header__main">
+            <span class="header__rotule text-accent shiny-text">
+                {header.rotule}
+            </span>
+            <h2 class="header__title">{header.title}</h2>
+        </div>
+        <p class="header__description" set:html={header.description} />
+    </header>
+    <section class:list={["content", contentClass]}>
+        <slot />
+    </section>
+</article>
+
+<style is:global>
+    .section {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        box-sizing: border-box;
+        isolation: isolate;      
+        position: relative;
+        background-color: var(--secondary-color);
+        border-top: 1.5px solid var(--border-color);
+        height: 100vh;
+        height: 100dvh;
+        gap: 6rem;
+        padding: 4rem 2rem; /* min-padding */
+        padding-inline: 5rem;
+    }
+
+    .section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        background-image: url(../assets/section-background.jpg);
+        background-size: cover;
+        opacity:10%;
+    }
+
+    .section__header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+
+        .header__main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+
+            .header__rotule {
+                font-size: 1rem;
+                letter-spacing: 1px;
+            }
+
+            .header__title {
+                font-size: 2rem;
+                color: var(--text-color);
+                font-weight: 600;
+                letter-spacing: 2px;
+            }
+        }
+
+        .header__description {
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            font-weight: 200;
+            letter-spacing: 2px;
+            line-height: 1.5;
+            text-align: end;
+            color: var(--text-secondary-color);            
+        }
+    }
+
+    .section__header.section__header--reverse {
+        flex-direction: row-reverse;
+
+        .header__rotule {
+            text-align: right;
+        }
+
+        .header__description {
+            text-align: start;
+        }
+    }
+
+    .content {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;        
+        width: 100%;                 
+    }
+
+    /* Variations */
+    .section.section-transparent,
+    .section.section-transparent::before {
+        background: transparent;   
+    }
+
+    .section.bg-reverse::before {
+        transform: rotate(180deg);
+    }
+</style>

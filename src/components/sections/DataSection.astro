@@ -1,0 +1,431 @@
+---
+import { Image } from "astro:assets";
+import Section from "../Section.astro";
+import Technologie from "../Technologie.astro";
+import { Gears, Programming, WebDesign, HandClick } from "@/assets/icons.astro";
+
+const sectionHeader = {
+    rotule: "Stack técnico",
+    title: "Mis Datos",
+    description: "Una mirada a mi stack <br /> y mis números.",
+};
+
+const FactCards = [
+    {
+        fact: "8+",
+        description: "Proyectos completados",
+    },
+    {
+        fact: "1+",
+        description: "Año de experiencia",
+    },
+    {
+        fact: "20+",
+        description: "Tecnologías",
+    },
+];
+
+const StackCards = [
+    {
+        id: "backend-stack",
+        name: "Backend Stack",
+        icon: Gears,
+        iconName: "Gears",
+        title: "Desarrollo Backend",
+        description: "Arquitectura, lógica de negocio, APIs y bases de datos.",
+        stack: [
+            "TypeScript",
+            "NodeJS",
+            "Express",
+            "Playwright",
+            "Jest",
+            "Prisma",
+            "BullMQ",
+            "Laravel",
+            "PHP",
+            "Python",
+            "MySQL",
+            "PostgreSQL",
+            "MongoDB",
+            "Docker",
+        ],
+    },
+    {
+        id: "frontend-stack",
+        name: "Frontend Stack",
+        icon: WebDesign,
+        iconName: "Web Design",
+        title: "Desarrollo Frontend",
+        description: "Interfaces, experiencia de usuario y aplicaciones web.",
+        stack: [
+            "Next",
+            "React",
+            "Astro",
+            "TailwindCSS",
+            "Figma",
+            "HTML",
+            "CSS",
+            "JavaScript",
+        ],
+    },
+    {
+        id: "others-stack",
+        name: "Herramientas y automatización",
+        icon: Programming,
+        iconName: "Programming",
+        title: "Herramientas y automatización",
+        description: "Automatización, control de versiones y utilidades que agilizan mi flujo de trabajo.",
+        stack: ["Git", "GitHub", "Postman", "n8n"],
+    },
+];
+---
+
+<Section sectionId="DataSection" header={sectionHeader} reverseHeader>
+    <section class="fact-cards">
+        <div class="fact-cards__list">
+            {FactCards.map((card) => (
+                <div class="fact-cards__card card">
+                    <span class="card__fact">{card.fact}</span>
+                    <p class="card__description">{card.description}</p>
+                </div>
+            ))}
+        </div>
+        {StackCards.map((card) => (
+            <section id={card.id} class={`stack-container`}>
+                <div class="stack-container__title text-container">
+                    <span class="shiny-text">{card.name}</span>
+                </div>
+                <div class="embla__viewport">
+                    <div class="stack-container__list embla__container">
+                        {card.stack?.map((technologie) => {
+                            const technologieName = technologie as TechnologieType;
+                            return <Technologie name={technologieName} slide />;
+                        })}
+                    </div>
+                </div>
+            </section>
+        ))}
+    </section>
+    <div class="separator shiny">
+        <div class="text-container">
+            <span class="shiny-text">Mi stack</span>
+        </div>
+    </div>
+    <section class="stack-cards">
+        <div class="stack-cards__list">
+            {StackCards.map((card) => (
+                <div
+                    class="stack-cards__card card tooltip tooltip-xl"
+                    data-container={card.id}
+                    data-tooltip="Haz click para abrir o cerrar el stack."
+                >
+                    <div class="card__icon--click">
+                        <Image src={HandClick} alt="Click Icon" />
+                    </div>
+                    <header class="card__header">
+                        <span
+                            class={`card__icon ${card.iconName.toLowerCase()}`}
+                        >
+                            <Image
+                                src={card.icon}
+                                alt={`${card.iconName} Icon`}
+                            />
+                        </span>
+                        <h2 class="card__title">{card.title}</h2>
+                    </header>
+                    <div class="card__description">
+                        <p>{card.description}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+</Section>
+
+<style is:global>
+    #DataSection .content {
+        flex-direction: column;
+        gap: 1.75rem;
+    }        
+
+    #DataSection { 
+        gap: 3.5rem;
+
+        .fact-cards {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            align-self: stretch;
+            position: relative;
+
+            .fact-cards__list {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                align-self: stretch;
+                gap: 1.5rem;
+                width: 100%;
+                height: 100%;
+                transition: opacity 750ms ease-in;
+
+                .fact-cards__card {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    gap: 0.5rem;
+                    padding: 1.5rem 2rem;
+                    /* min-width: 12rem; */
+                    min-height: 5rem;
+                    width: 18%;
+
+                    .card__fact {
+                        font-weight: 600;
+                        font-size: 2.25rem;
+                        text-align: center;
+                        color: var(--text-color);
+                    }
+            
+                    .card__description {
+                        font-size: 0.9rem;
+                        text-align: center;
+                        color: var(--text-secondary-color);
+                        opacity: 75%;
+                    }
+                }                
+            }
+
+            .fact-cards__list.container-active {
+                opacity: 0;
+            }
+        }
+
+        .separator {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            opacity: 75%;
+            width: 100%;
+            height: 1px;
+            border-radius: 100%;
+            background-color: var(--accent-color);                       
+        }
+
+        .text-container {
+            background-color: var(--secondary-color);
+            pointer-events: none;
+            user-select: none;
+
+            span {
+                font-size: 0.9rem;
+                font-weight: 600;
+                text-transform: uppercase;
+                letter-spacing: 3px;
+                padding: 0.25rem 1rem;            
+                border-radius: 1rem;
+                border: 1px solid var(--border-color);
+                color: var(--accent-color);
+                background-color: var(--secondary-color);                 
+            }
+        } 
+
+        .stack-cards {
+            display: flex;
+            align-self: stretch;
+            width: 100%;
+
+            .stack-cards__list {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: center;
+                gap: 1.5rem;
+                width: 100%;
+
+                .stack-cards__card {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.5rem;
+                    padding: 1rem 2rem;
+                    width: 28%;
+                    height: 100%;
+                    min-height: 11.5rem;
+                    box-sizing: border-box;
+                    position: relative;
+                    
+                    .card__icon--click {
+                        position: absolute;
+                        top: 1.5rem;
+                        right: 1.5rem;
+                        width: 1.75em;
+                        opacity: 60%;
+                        transition: all 250ms ease-in-out;
+
+                        img {
+                            width: 100%;
+                            height: 100%;                            
+                        }
+                    }
+
+                    .card__header {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0rem;     
+                        --font-size: 1rem;                   
+                        font-size: var(--font-size);                        
+
+                        .card__icon {
+                            width: 2em;
+
+                            img {
+                                width: 100%;
+                            }
+                        }
+
+                        .card__icon.gears {
+                            width: 2.3em;
+                        }
+
+                        .card__title {
+                            color: var(--text-color);
+                            font-size: var(--font-size);
+                            font-weight: 600;
+                        }                                                            
+                    }
+
+                    .card__description p {
+                        color: var(--text-secondary-color);
+                        font-size: 0.95rem;
+                        font-weight: 200;
+                    }
+                }
+
+                .stack-cards__card:hover .card__icon--click,
+                .stack-cards__card.active .card__icon--click{
+                    opacity: 100;
+                }
+            }
+        }
+
+        .stack-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            width: 90%;                        
+            height: 0;
+            opacity: 0%;
+            border: 1px solid var(--accent-color);
+            border-radius: 1rem;
+            background-color: var(--secondary-color);            
+            transition: all 500ms ease-in-out;
+
+            .stack-container__title {                
+                overflow: hidden;
+                height: 0;
+                position: absolute;
+                top: -10px;
+                pointer-events: none;
+                user-select: none;
+                transition: all 250ms ease-in-out;
+            }                     
+        }
+
+        #others-stack.stack-container {
+            width: fit-content;
+
+            .embla__viewport {
+                width: 72%;
+            }
+        }
+
+        .stack-container.active {            
+            height: 9rem;
+            opacity: 100%;
+
+            .stack-container__title {
+                height: 3rem;
+                padding-block: 4px;
+            }   
+        }
+    }
+</style>
+
+<script>
+import type { EmblaCarouselType } from 'embla-carousel'
+import EmblaCarousel from 'embla-carousel'
+import AutoScroll from 'embla-carousel-auto-scroll'
+
+// Const
+const factCardsList = document.querySelector('.fact-cards__list')
+const stackCards = document.querySelectorAll("#DataSection .stack-cards__card")
+const stackContainerCarouselAPI: {
+        id: string,
+        emblaApi: EmblaCarouselType
+    }[] = []
+// Activate / desactivate function
+const changeState = (
+    container: HTMLElement | Element, 
+    card: HTMLElement | Element, 
+    emblaApi: EmblaCarouselType, 
+    state: 'activate' | 'desactivate') => {
+
+    if (state == 'desactivate') {        
+        emblaApi.plugins().autoScroll?.stop()
+        card.classList.remove('active');
+        container.classList.remove('active');
+        factCardsList?.classList.remove('container-active');
+        return
+    }
+
+    emblaApi.plugins().autoScroll?.play()
+    card.classList.add('active');
+    container.classList.add('active');
+    factCardsList?.classList.add('container-active');
+}
+
+stackCards.forEach(card => {
+    // Stack container & embla viewport
+    const stackContainerId = card.getAttribute("data-container")
+    if (!stackContainerId) return
+    const stackContainer = document.querySelector(`#${stackContainerId}.stack-container`) as HTMLElement    
+    const stackContainerViewport = stackContainer.querySelector('.embla__viewport') as HTMLElement
+
+    // Embla Stack Carousel
+    const emblaApi = EmblaCarousel(
+        stackContainerViewport, 
+        { loop: true, align: "start" }, 
+        [AutoScroll({
+            active: true,
+            speed: 1.25,
+            startDelay: 100,
+            stopOnInteraction: false,
+            stopOnMouseEnter: true,             
+        })]
+    )
+    emblaApi.plugins().autoScroll?.stop()
+    stackContainerCarouselAPI.push({ id: card.id, emblaApi })
+
+    // Click listener
+    card.addEventListener('click', () => {    
+        // Get container state        
+        const stackContainerActive = stackContainer?.classList.contains('active')
+        // Desactivate cards & containers
+        stackCards.forEach(card => {
+            const stackContainerId = card.getAttribute("data-container")
+            if (!stackContainerId) return
+            const stackContainer = document.querySelector(`#${stackContainerId}.stack-container`) as HTMLElement
+            const emblaApi = stackContainerCarouselAPI.find(api => card.id == api.id)?.emblaApi
+            if(!emblaApi) return
+            changeState(stackContainer, card, emblaApi, 'desactivate')
+        })
+        // Desactivate card        
+        if(stackContainerActive) return        
+        // Activate card
+        changeState(stackContainer, card, emblaApi, 'activate')
+    })
+})
+</script>

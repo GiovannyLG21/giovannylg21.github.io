@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+
+interface Props {
+    className?: string;
+    icon: ImageMetadata;
+    tooltip?: string;
+    href: string;
+    target?: "_blank" | "_self";
+    title?: string;
+    loading?: "lazy" | "eager";
+    disabled?: boolean;
+}
+
+const { className, icon, tooltip, href, target = "_blank", title, loading = "lazy", disabled } = Astro.props;
+---
+
+<a
+    class:list={["btn btn-icon", className, disabled && "btn-disabled", { tooltip }]}
+    href={href}
+    target={target}
+    title={title}
+    data-tooltip={tooltip}
+>
+    <Image
+        src={icon}
+        alt={`Button Icon`}
+        loading={loading}
+    />
+</a>
+
+<script>
+    const disabledButtons = document.querySelectorAll("a.btn-disabled")
+    disabledButtons.forEach(button => {
+        button.addEventListener('click', (e) => e.preventDefault())
+    })
+</script>

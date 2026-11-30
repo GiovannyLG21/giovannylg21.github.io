@@ -1,0 +1,193 @@
+---
+import { Image } from "astro:assets";
+import { Gears, Programming, WebDesign, Arrow } from "@/assets/icons.astro";
+import Section from "../Section.astro";
+
+const sectionHeader = {
+    rotule: "Lo que me define",
+    title: "Sobre Mí",
+    description: "Cómo pienso,<br />diseño y construyo",
+};
+
+const Cards = [
+    {
+        icon: Gears,
+        iconName: "Gear",
+        title: "Análisis de Software & Arquitectura",
+        text: "Me enfoco en comprender los problemas antes de plantear soluciones. Analizo requerimientos, identifico necesidades y estructuro sistemas considerando su lógica, organización y escalabilidad. Cada decisión técnica busca ser coherente con el problema que resuelve y sostenible en el tiempo.",
+    },
+    {
+        icon: Programming,
+        iconName: "Programming",
+        title: "Desarrollo backend & Fullstack",
+        text: "Convierto ideas y requerimientos en soluciones funcionales. Me especializo en la lógica de negocio, el diseño de APIs, la gestión de bases de datos y la integración de sistemas, y complemento ese trabajo con el desarrollo de interfaces que conectan con ellos. Procuro que cada componente sea reutilizable y mantenga una estructura sólida.",
+    },
+    {
+        icon: WebDesign,
+        iconName: "Web Design",
+        title: "Diseño UI/UX  & prototipado",
+        text: "Diseño experiencias digitales claras e intuitivas, con atención a la arquitectura de información y a la organización de los elementos. Mediante prototipos defino y valido soluciones antes de implementarlas, lo que reduce errores y alinea el diseño con las necesidades reales.",
+    },
+];
+---
+
+<Section sectionId="AboutSection" header={sectionHeader}>
+    <section class="cards">
+        {Cards.map((card) => (
+            <div class="collapsable-card card">
+                <header class="collapsable-card__header">
+                    <div class="collapsable-card__info">
+                        <Image
+                            class={`collapsable-card__icon ${card.iconName.toLowerCase()}`}
+                            src={card.icon}
+                            alt={`${card.iconName} icon`}
+                            loading="lazy"
+                        />
+                        <p class="collapsable-card__title">{card.title}</p>
+                    </div>
+                    <span class="collapsable-card__icon--collapse">
+                        <Image src={Arrow} alt="Arrow Icon" loading="lazy" />
+                    </span>
+                </header>
+                <div class="collapsable-card__text">
+                    <p>{card.text}</p>
+                </div>
+            </div>
+        ))}
+    </section>
+    <section class="description">
+        <p>
+            <span class="text-accent shiny-text">
+                Desarrollador de software full stack con enfoque en backend{" "}
+            </span>
+            y automatización de procesos, orientado al análisis de problemas, el
+            diseño de soluciones y la construcción de sistemas eficientes y
+            mantenibles. Me interesa comprender cómo funcionan las cosas,
+            identificar oportunidades de mejora y transformar necesidades
+            complejas en soluciones estructuradas y confiables. Concibo el
+            desarrollo como un proceso que va más allá de escribir código:
+            comienza con el razonamiento y se materializa mediante decisiones
+            técnicas bien fundamentadas.
+        </p>
+    </section>
+</Section>
+
+<style is:global>
+    #AboutSection .content {      
+        max-height: 17.5rem;    
+        gap: 4rem;  
+    }                              
+
+    #AboutSection {
+        .cards {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;  
+            width: 100%;     
+            
+            .collapsable-card {
+                width: 80%;         
+        
+                .collapsable-card__header {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 100%;
+                    font-size: 1.1rem;
+                    font-weight: 200;
+                    color: var(--text-color);
+
+                    .collapsable-card__info {
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        gap: 1rem;            
+                
+                        .collapsable-card__icon {
+                            user-select: none;
+                            pointer-events: none;
+                            width: 1.8em;
+                        }
+                    
+                        .collapsable-card__icon.gear {
+                            width: 2.25em;
+                        }
+                    }
+                }                        
+            
+                .collapsable-card__icon--collapse {
+                    user-select: none;
+                    pointer-events: none;
+                    width: 2em;
+                
+                    img {
+                        transition: all 250ms ease-in-out;
+                        width: 100%;
+                        transform: rotate(180deg);
+                        opacity: 60%;
+                    }
+                }   
+                
+                .collapsable-card__text {
+                    max-height: 0;
+                    opacity: 0;
+                    overflow: hidden;            
+                    font-weight: 200;
+                    color: var(--text-secondary-color);
+                    transition: all 250ms ease-in-out; 
+                    line-height: 1.5;               
+                }
+            }
+
+            .collapsable-card.active .collapsable-card__text{
+                opacity: 100;
+                margin-block: 1rem;
+            }
+    
+            .collapsable-card.active .collapsable-card__icon--collapse img {
+                transform: rotate(0deg);
+            }
+        }
+
+        .description {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+
+            p {
+                font-size: 1.2rem;
+                font-weight: 200;
+                text-align: justify;
+                width: 98%;
+                max-height: 17.5rem;     /* evita el salto de línea */
+                overflow: hidden;         /* oculta lo que sobra */
+                text-overflow: ellipsis;  /* añade los "..." */
+                line-height: 1.75rem;
+            }            
+        }                    
+    }
+</style>
+
+<script>
+    const cards = document.querySelectorAll('#AboutSection .collapsable-card')
+
+    cards.forEach(card => {
+        card.addEventListener('click', () => {
+            const cardActive = card.classList.contains('active')
+            cards.forEach(card => {
+                card.classList.remove('active')
+                const cardContent = card.querySelector('.collapsable-card__text') as HTMLElement
+                cardContent.style.maxHeight = ""
+            })
+            if(!cardActive) {
+                card.classList.add('active')
+                const cardContent = card.querySelector('.collapsable-card__text') as HTMLElement                
+                cardContent.style.maxHeight = cardContent?.scrollHeight + 'px'
+            }
+        })
+    })
+</script>

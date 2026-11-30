@@ -1,0 +1,75 @@
+---
+const Sections = [
+    {
+        name: "Inicio",
+        href: "#HomeSection",
+    },
+    {
+        name: "Sobre mí",
+        href: "#AboutSection",
+    },
+    {
+        name: "Mis Proyectos",
+        href: "#ProjectsSection",
+    },
+    // {
+    //     name: "Contacto",
+    //     href: "#",
+    // },
+];
+---
+
+<nav class="nav-container">
+    <div class="navbar">
+        <ul class="navbar__links">
+            {Sections.map((section) => (
+                <li>
+                    <a class="navbar-link" href={section.href}>
+                        <span>{section.name}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </div>
+</nav>
+
+<style>
+    .nav-container {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        position: fixed;
+        top: 1.75rem;
+        z-index: 100;
+        width: 100%;        
+    }
+
+    .navbar {
+        position: relative;
+        isolation: isolate;
+        padding: 0 3rem;
+        border: 1px solid var(--border-color);
+        border-radius: 2rem;
+        background-color: color-mix(in srgb, var(--secondary-color) 25%, transparent);
+        backdrop-filter: blur(4px);
+
+        .navbar__links {
+            display: flex;
+            flex-direction: row;              
+            gap: 5rem;         
+        }
+
+        .navbar-link {  
+            display: flex;
+            padding: 0.65rem 0;          
+            font-size: 0.95rem;
+            transition: all 200ms ease-in-out;
+            user-select: none;
+        }
+
+        .navbar-link:hover {
+            font-weight: 500;
+        }
+    }
+</style>

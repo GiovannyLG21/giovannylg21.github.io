@@ -1,0 +1,131 @@
+---
+import { Image } from "astro:assets";
+import {
+    AstroIcon,
+    BullMQIcon,
+    CSSIcon,
+    DockerIcon,
+    ExpressIcon,
+    FigmaIcon,
+    GitIcon,
+    GitHubIcon,
+    HTMLIcon,
+    JavaScriptIcon,
+    JestIcon,
+    LaravelIcon,
+    MongoDBIcon,
+    MySQLIcon,
+    NextIcon,
+    DjangoIcon,
+    NodeJSIcon,
+    PHPIcon,
+    PlaywrightIcon,
+    PostgreSQLIcon,
+    PostmanIcon,
+    PrismaIcon,
+    PythonIcon,
+    ReactIcon,
+    TailwindCSSIcon,
+    TypeScriptIcon,
+    N8nIcon,
+} from "@/assets/icons.astro";
+
+interface Props {
+    className?: string;
+    name: TechnologieType;
+    loading?: "eager" | "lazy";
+    onlyIcon?: boolean;    
+    slide?: boolean;
+}
+
+const technologiesIcons: { name: TechnologieType, src: ImageMetadata }[] = [
+    { name: "Astro", src: AstroIcon },
+    { name: "BullMQ", src: BullMQIcon },
+    { name: "CSS", src: CSSIcon },
+    { name: "Docker", src: DockerIcon },
+    { name: "Express", src: ExpressIcon },
+    { name: "Figma", src: FigmaIcon },
+    { name: "Git", src: GitIcon },
+    { name: "GitHub", src: GitHubIcon },
+    { name: "HTML", src: HTMLIcon },
+    { name: "JavaScript", src: JavaScriptIcon },
+    { name: "Jest", src: JestIcon },
+    { name: "Laravel", src: LaravelIcon },
+    { name: "MongoDB", src: MongoDBIcon },
+    { name: "MySQL", src: MySQLIcon },
+    { name: "Next", src: NextIcon },
+    { name: "NodeJS", src: NodeJSIcon },
+    { name: "PHP", src: PHPIcon },
+    { name: "Playwright", src: PlaywrightIcon },
+    { name: "PostgreSQL", src: PostgreSQLIcon },
+    { name: "Postman", src: PostmanIcon },
+    { name: "Prisma", src: PrismaIcon },
+    { name: "Python", src: PythonIcon },
+    { name: "React", src: ReactIcon },
+    { name: "TailwindCSS", src: TailwindCSSIcon },
+    { name: "TypeScript", src: TypeScriptIcon },
+    { name: "n8n", src: N8nIcon },
+    { name: "Django", src: DjangoIcon }
+];
+
+const { className, name, loading = "lazy", onlyIcon, slide } = Astro.props;
+const selectedTechnologie = technologiesIcons.find(tech => tech.name.toLowerCase() == name.toLowerCase());
+---
+
+<li 
+    class:list={[ "technologie", className, name.toLowerCase(), slide && "embla__slide", onlyIcon && "onlyicon tooltip"]}
+    data-tooltip={name}
+    >
+    {selectedTechnologie ? (
+        <>
+            <Image
+                src={selectedTechnologie.src}
+                alt={`${selectedTechnologie.name} Icon`}
+                loading={loading}
+            />
+            {!onlyIcon && <span>{selectedTechnologie.name}</span>}
+        </>
+    ) : (
+        <span>Icon not found</span>
+    )}
+</li>
+
+<style>
+    .technologie {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        color: white;
+        font-weight: 500;
+        font-size: 1rem;
+        min-width: 12rem;                        
+        user-select: none;
+        pointer-events: none;
+        cursor: default;
+
+        img {
+            width: 1.8em;
+        }
+    }    
+
+    .technologie.git {
+        min-width: 8rem;
+    }
+
+    .technologie.react {
+        min-width: 10rem;
+    }
+
+    .technologie.nodejs img,
+    .technologie.typescript img,
+    .technologie.astro img {
+        width: 1.4em;
+    }         
+    
+    .technologie.onlyicon {
+        width: auto;
+        min-width: auto;
+    }
+</style>
