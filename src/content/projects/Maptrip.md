@@ -8,7 +8,7 @@ images: ["/projects/Maptrip/main.png"]
 stack: [
     "NodeJS",
     "JavaScript",
-    "Next",
+    "NextJS",
     "React",
     "TailwindCSS",
     "Prisma",

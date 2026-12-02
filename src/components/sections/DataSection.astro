@@ -34,20 +34,17 @@ const StackCards = [
         title: "Desarrollo Backend",
         description: "Arquitectura, lógica de negocio, APIs y bases de datos.",
         stack: [
-            "TypeScript",
             "NodeJS",
-            "Express",
-            "Playwright",
+            "TypeScript",
+            "ExpressJS",            
             "Jest",
-            "Prisma",
-            "BullMQ",
-            "Laravel",
-            "PHP",
+            "Prisma",            
             "Python",
+            "PHP",
+            "Laravel",
             "MySQL",
             "PostgreSQL",
-            "MongoDB",
-            "Docker",
+            "MongoDB"            
         ],
     },
     {
@@ -58,11 +55,10 @@ const StackCards = [
         title: "Desarrollo Frontend",
         description: "Interfaces, experiencia de usuario y aplicaciones web.",
         stack: [
-            "Next",
+            "NextJS",
             "React",
             "Astro",
-            "TailwindCSS",
-            "Figma",
+            "TailwindCSS",            
             "HTML",
             "CSS",
             "JavaScript",
@@ -75,7 +71,16 @@ const StackCards = [
         iconName: "Programming",
         title: "Herramientas y automatización",
         description: "Automatización, control de versiones y utilidades que agilizan mi flujo de trabajo.",
-        stack: ["Git", "GitHub", "Postman", "n8n"],
+        stack: [
+            "Git", 
+            "GitHub", 
+            "Postman",
+            "Figma", 
+            "n8n", 
+            "Playwright", 
+            "BullMQ", 
+            "Docker", 
+        ],
     },
 ];
 ---
@@ -98,7 +103,8 @@ const StackCards = [
                 <div class="embla__viewport">
                     <div class="stack-container__list embla__container">
                         {card.stack?.map((technologie) => {
-                            const technologieName = technologie as TechnologieType;
+                            const technologieName =
+                                technologie as TechnologieType;
                             return <Technologie name={technologieName} slide />;
                         })}
                     </div>
@@ -332,14 +338,6 @@ const StackCards = [
                 user-select: none;
                 transition: all 250ms ease-in-out;
             }                     
-        }
-
-        #others-stack.stack-container {
-            width: fit-content;
-
-            .embla__viewport {
-                width: 72%;
-            }
         }
 
         .stack-container.active {            

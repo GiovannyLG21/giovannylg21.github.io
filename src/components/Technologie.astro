@@ -5,7 +5,7 @@ import {
     BullMQIcon,
     CSSIcon,
     DockerIcon,
-    ExpressIcon,
+    ExpressJSIcon,
     FigmaIcon,
     GitIcon,
     GitHubIcon,
@@ -15,7 +15,7 @@ import {
     LaravelIcon,
     MongoDBIcon,
     MySQLIcon,
-    NextIcon,
+    NextJSIcon,
     DjangoIcon,
     NodeJSIcon,
     PHPIcon,
@@ -34,16 +34,16 @@ interface Props {
     className?: string;
     name: TechnologieType;
     loading?: "eager" | "lazy";
-    onlyIcon?: boolean;    
+    onlyIcon?: boolean;
     slide?: boolean;
 }
 
-const technologiesIcons: { name: TechnologieType, src: ImageMetadata }[] = [
+const technologiesIcons: { name: TechnologieType; src: ImageMetadata }[] = [
     { name: "Astro", src: AstroIcon },
     { name: "BullMQ", src: BullMQIcon },
     { name: "CSS", src: CSSIcon },
     { name: "Docker", src: DockerIcon },
-    { name: "Express", src: ExpressIcon },
+    { name: "ExpressJS", src: ExpressJSIcon },
     { name: "Figma", src: FigmaIcon },
     { name: "Git", src: GitIcon },
     { name: "GitHub", src: GitHubIcon },
@@ -53,7 +53,7 @@ const technologiesIcons: { name: TechnologieType, src: ImageMetadata }[] = [
     { name: "Laravel", src: LaravelIcon },
     { name: "MongoDB", src: MongoDBIcon },
     { name: "MySQL", src: MySQLIcon },
-    { name: "Next", src: NextIcon },
+    { name: "NextJS", src: NextJSIcon },
     { name: "NodeJS", src: NodeJSIcon },
     { name: "PHP", src: PHPIcon },
     { name: "Playwright", src: PlaywrightIcon },
@@ -65,17 +65,25 @@ const technologiesIcons: { name: TechnologieType, src: ImageMetadata }[] = [
     { name: "TailwindCSS", src: TailwindCSSIcon },
     { name: "TypeScript", src: TypeScriptIcon },
     { name: "n8n", src: N8nIcon },
-    { name: "Django", src: DjangoIcon }
+    { name: "Django", src: DjangoIcon },
 ];
 
 const { className, name, loading = "lazy", onlyIcon, slide } = Astro.props;
-const selectedTechnologie = technologiesIcons.find(tech => tech.name.toLowerCase() == name.toLowerCase());
+const selectedTechnologie = technologiesIcons.find(
+    (tech) => tech.name.toLowerCase() == name.toLowerCase(),
+);
 ---
 
-<li 
-    class:list={[ "technologie", className, name.toLowerCase(), slide && "embla__slide", onlyIcon && "onlyicon tooltip"]}
+<li
+    class:list={[
+        "technologie",
+        className,
+        name.toLowerCase(),
+        slide && "embla__slide",
+        onlyIcon && "onlyicon tooltip",
+    ]}
     data-tooltip={name}
-    >
+>
     {selectedTechnologie ? (
         <>
             <Image
@@ -118,14 +126,26 @@ const selectedTechnologie = technologiesIcons.find(tech => tech.name.toLowerCase
         min-width: 10rem;
     }
 
+    .technologie.n8n {
+        min-width: 10rem;
+    }
+
+    .technologie.css {
+        min-width: 11rem;
+    }
+
     .technologie.nodejs img,
     .technologie.typescript img,
     .technologie.astro img {
         width: 1.4em;
-    }         
+    }    
     
+    .technologie.bullmq img {
+        width: 2.6em;
+    }  
+
     .technologie.onlyicon {
         width: auto;
         min-width: auto;
-    }
+    }    
 </style>

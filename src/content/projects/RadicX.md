@@ -8,7 +8,7 @@ images: ["/projects/RadicX/main.png"]
 stack: [
     "NodeJS",
     "TypeScript",
-    "Express",
+    "ExpressJS",
     "Playwright",
     "BullMQ",    
     "Prisma",    

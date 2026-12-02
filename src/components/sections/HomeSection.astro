@@ -34,112 +34,112 @@ const InfoLinks = [
 ---
 
 <article id="HomeSection" class="section section-transparent">
-    <!-- Top Side -->
-    <section class="presentation">
-        <!-- Text & Links -->
-        <section class="info">
-            <div class="info__text">
-                <p class="info__greeting font-light">
-                    <span>Hola, soy </span>
-                    <span class="info__greeting--accent text-accent shiny-text">
-                        Giovanny Ladino
-                    </span>
-                </p>
-                <h1 class="info__title font-bold">
-                    Analista &amp;
-                    <br />
-                    Desarrollador
-                    <br />
-                    de Software
-                </h1>
-                <p class="info__description font-light">
-                    Analizo problemas y diseño soluciones de software completas,
-                    desde el backend hasta la interfaz, con criterio técnico y
-                    visión de arquitectura.
-                </p>
-            </div>
-            <nav class="info__links">
-                <!-- Projects Button -->
-                <a
-                    role="button"
-                    class="btn info__projects-button border-animation"
-                    href="#ProjectsSection"
-                >
-                    <span>Ver Proyectos</span>
-                    <div class="icon-container">
-                        <Image
-                            src={ExternalLink}
-                            alt="Link icon"
-                            class="icon"
-                            loading="eager"
-                        />
-                        <Image
-                            src={ExternalLinkHover}
-                            alt="Link icon"
-                            class="icon icon-hover"
-                            loading="eager"
-                        />
-                    </div>
-                </a>
-                <div class="separator"></div>
-                <!-- Links -->
-                <ul class="info__social-links">
-                    {InfoLinks.map((link) => (
-                        <li>
-                            <BtnIcon
-                                className="tooltip-xl"
-                                icon={link.icon}
-                                tooltip={link.tooltip}
-                                href={link.href}
-                                target="_blank"
+    <div class="content">
+        <!-- Top Side -->
+        <section class="presentation">
+            <!-- Text & Links -->
+            <section class="info">
+                <div class="info__text">
+                    <p class="info__greeting font-light">
+                        <span>Hola, soy </span>
+                        <span class="info__greeting--accent text-accent shiny-text">
+                            Giovanny Ladino
+                        </span>
+                    </p>
+                    <h1 class="info__title font-bold">
+                        Desarrollador
+                        <br />
+                        de Software
+                    </h1>
+                    <p class="info__description font-light">
+                        Analizo problemas y diseño soluciones de software
+                        completas, desde el backend hasta la interfaz, con
+                        criterio técnico y visión de arquitectura.
+                    </p>
+                </div>
+                <nav class="info__links">
+                    <!-- Projects Button -->
+                    <a
+                        role="button"
+                        class="btn info__projects-button border-animation"
+                        href="#ProjectsSection"
+                    >
+                        <span>Ver Proyectos</span>
+                        <div class="icon-container">
+                            <Image
+                                src={ExternalLink}
+                                alt="Link icon"
+                                class="icon"
                                 loading="eager"
                             />
+                            <Image
+                                src={ExternalLinkHover}
+                                alt="Link icon"
+                                class="icon icon-hover"
+                                loading="eager"
+                            />
+                        </div>
+                    </a>
+                    <div class="separator"></div>
+                    <!-- Links -->
+                    <ul class="info__social-links">
+                        {InfoLinks.map((link) => (
+                            <li>
+                                <BtnIcon
+                                    className="tooltip-xl"
+                                    icon={link.icon}
+                                    tooltip={link.tooltip}
+                                    href={link.href}
+                                    target="_blank"
+                                    loading="eager"
+                                />
+                            </li>
+                        ))}
+                        <!-- CV -->
+                        <li>
+                            <a
+                                class="btn btn-icon tooltip tooltip-xl"
+                                href="https://drive.google.com/file/d/1T1TDtvoL65mGYdLplNOkdOYyr-CZKL6h/view?usp=sharing"
+                                target="_blank"
+                                data-tooltip="Ver CV"
+                            >
+                                <span>CV</span>
+                            </a>
                         </li>
-                    ))}
-                    <!-- CV -->
-                    <li>
-                        <a
-                            class="btn btn-icon tooltip tooltip-xl"
-                            href="https://drive.google.com/file/d/1T1TDtvoL65mGYdLplNOkdOYyr-CZKL6h/view?usp=sharing"
-                            target="_blank"
-                            data-tooltip="Ver CV"
-                        >
-                            <span>CV</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
+                    </ul>
+                </nav>
+            </section>
+            <!-- Profile Photo -->
+            <section class="profile">
+                <div class="profile__card">
+                    <Image
+                        src={ProfilePhoto}
+                        alt="Imagen de Perfil - Giovanny Ladino"
+                        width={500}
+                        loading="eager"
+                    />
+                    <div class="gradient"></div>
+                </div>
+            </section>
         </section>
-        <!-- Profile Photo -->
-        <section class="profile">
-            <div class="profile__card">
-                <Image
-                    src={ProfilePhoto}
-                    alt="Imagen de Perfil - Giovanny Ladino"
-                    width={500}
-                    loading="eager"
-                />
-                <div class="gradient"></div>
+        <!-- Bottom Side -->
+        <section class="technologies embla__viewport">
+            <div class="embla__container">
+                <Technologie name="NodeJS" loading="eager" slide />
+                <Technologie name="TypeScript" loading="eager" slide />
+                <Technologie name="ExpressJS" loading="eager" slide />
+                <Technologie name="Playwright" loading="eager" slide />
+                <Technologie name="NextJS" loading="eager" slide />
+                <Technologie name="React" loading="eager" slide />
+                <Technologie name="Astro" loading="eager" slide />
+                <Technologie name="TailwindCSS" loading="eager" slide />
+                <Technologie name="MySQL" loading="eager" slide />
+                <Technologie name="MongoDB" loading="eager" slide />
+                <Technologie name="Docker" loading="eager" slide />
+                <Technologie name="Git" loading="eager" slide />
             </div>
         </section>
-    </section>
-    <!-- Bottom Side -->
-    <section class="technologies embla__viewport">
-        <div class="embla__container">
-            <Technologie name="NodeJS" loading="eager" slide />
-            <Technologie name="TypeScript" loading="eager" slide />
-            <Technologie name="Express" loading="eager" slide />
-            <Technologie name="Playwright" loading="eager" slide />
-            <Technologie name="Next" loading="eager" slide />
-            <Technologie name="React" loading="eager" slide />
-            <Technologie name="Astro" loading="eager" slide />
-            <Technologie name="TailwindCSS" loading="eager" slide />
-            <Technologie name="MySQL" loading="eager" slide />
-            <Technologie name="MongoDB" loading="eager" slide />
-            <Technologie name="Docker" loading="eager" slide />
-            <Technologie name="Git" loading="eager" slide />
-        </div>
-    </section>
+    </div>
 </article>
 
 <style>
@@ -148,123 +148,129 @@ const InfoLinks = [
         padding: 2rem 6.5rem;            
     }
 
-    #HomeSection .presentation {
-        display: flex;
-        flex-direction: row;
-        align-items: center;   
-        margin-top: 5rem;
-        margin-bottom: 3rem;
-        width: 100%;
-
-        .info {
+    #HomeSection .content {
+        flex-direction: column;
+        gap: 3rem;
+    
+        .presentation {
             display: flex;
-            flex-direction: column;
-            gap: 2rem;            
+            flex-direction: row;
+            align-items: center;   
+            margin-top: 5rem;
             width: 100%;
 
-            .info__text {
+            .info {
                 display: flex;
                 flex-direction: column;
-                align-items: flex-start;            
-                justify-content: center;
-                gap: 1.1rem;              
+                gap: 2rem;            
+                width: 100%;
 
-                .info__greeting{
-                    font-size: 1.485rem;
+                .info__text {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;            
+                    justify-content: center;
+                    gap: 0.95rem;              
+
+                    .info__greeting{
+                        font-size: 1.485rem;
+                    }
+
+                    .info__greeting, .info__description {
+                        color: var(--text-secondary-color)
+                    }            
+
+                    .info__title {
+                        color: var(--text-color);
+                        font-size: 3.375rem;
+                        letter-spacing: 1px;
+                        line-height: 1;
+                    }
+
+                    .info__description {
+                        width: 80%;
+                        font-size: 1.125rem;
+                    }
                 }
 
-                .info__greeting, .info__description {
-                    color: var(--text-secondary-color)
-                }            
-
-                .info__title {
-                    color: var(--text-color);
-                    font-size: 3.375rem;
-                    letter-spacing: 1px;
-                    line-height: 1;
-                }
-
-                .info__description {
-                    width: 80%;
-                    font-size: 1.125rem;
-                }
-            }
-
-            .info__links {
-                display: flex;
-                flex-direction: row;
-                align-items: center;
-                gap: 1.25rem;     
-
-                .info__projects-button:hover {
-                    transform: scale(1.055);
-                }
-                
-                .info__social-links {
+                .info__links {
                     display: flex;
                     flex-direction: row;
-                    gap: 0.5rem;
+                    align-items: center;
+                    gap: 1.25rem;     
 
-                    .btn-icon {
-                        height: 2.5rem;
+                    .info__projects-button:hover {
+                        transform: scale(1.055);
+                    }
+                    
+                    .info__social-links {
+                        display: flex;
+                        flex-direction: row;
+                        gap: 0.5rem;
+
+                        .btn-icon {
+                            height: 2.5rem;
+                        }
                     }
                 }
             }
-        }
 
-        .profile {
-            display: flex;
-            flex-direction: row;
-            align-items: flex-start;
-            justify-content: center;
-            width: 100%;
-            height: auto;
-            align-self: stretch;
-
-            .profile__card {
+            .profile {
+                display: flex;
+                flex-direction: row;
+                align-items: flex-start;
+                justify-content: center;
+                width: 100%;
+                height: auto;
+                align-self: stretch;
                 position: relative;
-                width: 17rem;
-                aspect-ratio: 460 / 580;                            
-                overflow: hidden;
-                background: var(--secondary-color);
-                border: 1px solid var(--border-color);
-                border-radius: 45% 45% 20px 20px;
-                box-shadow: 10px 7.5px 2px var(--accent-color);
-                transition: all 250ms ease-in-out;
-                user-select: none;
 
-                img {
+                .profile__card {
                     position: absolute;
-                    inset: 0;
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    object-position: center;
-                    z-index: 1;
-                }
+                    width: 17rem;
+                    aspect-ratio: 460 / 580;                            
+                    overflow: hidden;
+                    background: var(--secondary-color);
+                    border: 1px solid var(--border-color);
+                    border-radius: 45% 45% 20px 20px;
+                    box-shadow: 10px 7.5px 2px var(--accent-color);
+                    transition: all 250ms ease-in-out;
+                    user-select: none;
+                    top: -2rem;
 
-                .gradient {
-                    position: absolute;
-                    inset: 0;
-                    background: linear-gradient(
-                        to bottom, 
-                        transparent 70%,
-                        var(--primary-color) 100%
-                    );
-                    z-index: 2;
+                    img {
+                        position: absolute;
+                        inset: 0;
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                        object-position: center;
+                        z-index: 1;
+                    }
+
+                    .gradient {
+                        position: absolute;
+                        inset: 0;
+                        background: linear-gradient(
+                            to bottom, 
+                            transparent 70%,
+                            var(--primary-color) 100%
+                        );
+                        z-index: 2;
+                    }
+                }   
+                
+                .profile__card:hover {
+                    border-color: var(--accent-color);
+                    box-shadow: 20px 15px 0px var(--accent-color);
                 }
-            }   
-            
-            .profile__card:hover {
-                border-color: var(--accent-color);
-                box-shadow: 20px 15px 0px var(--accent-color);
             }
         }
-    }
 
-    .technologies {
-        width: 100%;
-    }    
+        .technologies {
+            width: 100%;
+        }    
+    }
 </style>
 
 <script>

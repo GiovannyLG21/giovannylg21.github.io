@@ -229,6 +229,7 @@ const projectsCollection = (await getCollection("projects")).sort(
 
                         .embla__container {
                             height: 100%;
+                            opacity: 100%;
                             
                             img {
                                 width: 100%;
@@ -395,7 +396,6 @@ nextButtonNode?.addEventListener('click', () => emblaApi.scrollNext())
 
 // Labels carousel
 const labelViewportNodes = document.querySelectorAll('.project-card .card__labels.embla__viewport')
-console.log(labelViewportNodes)
 labelViewportNodes.forEach(node => {
     const viewportNode = node as HTMLElement
     EmblaCarousel(viewportNode, { loop: false, align: "start" })    

@@ -10,7 +10,7 @@ stack: [
     "Laravel",
     "NodeJS",
     "TypeScript",
-    "Next",
+    "NextJS",
     "MySQL"
 ]
 data: {

@@ -8,7 +8,7 @@ images: ["/projects/Agro360/main.png"]
 stack: [
     "NodeJS",
     "TypeScript",
-    "Express",
+    "ExpressJS",
     "React",
     "TailwindCSS",
     "MongoDB"
