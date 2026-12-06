@@ -10,25 +10,26 @@ import {
     Linkedin,
     Gmail,
 } from "@/assets/icons.astro";
+import { socialLinks } from "@/content/data";
 
 const InfoLinks = [
     {
         name: "GitHub",
         tooltip: "Perfil de GitHub",
         icon: GitHub,
-        href: "https://github.com/GiovannyLG21",
+        href: socialLinks.github.href,
     },
     {
         name: "Linkedin",
         tooltip: "Perfil de Linkedin",
         icon: Linkedin,
-        href: "https://linkedin.com/in/giovanny-ladino-64a077440",
+        href: socialLinks.linkedin.href,
     },
     {
         name: "Gmail",
         tooltip: "Enviar correo",
         icon: Gmail,
-        href: "https://mail.google.com/mail/?view=cm&fs=1&to=giovanny.softwaredev@gmail.com&su=SUBJECT&body=BODY",
+        href: socialLinks.email.href,
     },
 ];
 ---
@@ -99,7 +100,7 @@ const InfoLinks = [
                         <li>
                             <a
                                 class="btn btn-icon tooltip tooltip-xl"
-                                href="https://drive.google.com/file/d/1T1TDtvoL65mGYdLplNOkdOYyr-CZKL6h/view?usp=sharing"
+                                href={socialLinks.CV.href}
                                 target="_blank"
                                 data-tooltip="Ver CV"
                             >

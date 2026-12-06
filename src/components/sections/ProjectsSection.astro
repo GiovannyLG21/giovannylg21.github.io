@@ -24,7 +24,7 @@ const projectsCollection = (await getCollection("projects")).sort(
 > 
     <section class="projects-carousel embla">
         <div class="projects-carousel__viewport embla__viewport scrollbar">                       
-            <div class="projects-carousel__container embla__container">
+            <div class="projects-carousel__container embla__container" data-count={projectsCollection.length}>
                     {projectsCollection.map(
                         ({ data: project, body: projectBody }) => (
                             <div class={`project-card card embla__slide spot-${project.spot}`}>
@@ -117,13 +117,16 @@ const projectsCollection = (await getCollection("projects")).sort(
                     )}
             </div>            
         </div>
-        <div class="projects-carousel__buttons">
-            <button class="projects-carousel__prev btn btn-icon embla__prev tooltip tooltip-xl" data-tooltip="Anterior">
-                <Image src={Arrow} alt="Arrow Icon" />
-            </button>
-            <button class="projects-carousel__next btn btn-icon embla__next tooltip tooltip-xl" data-tooltip="Siguiente">
-                <Image src={Arrow} alt="Arrow Icon" />
-            </button>
+        <div class="projects-carousel__actions">
+            <span class="projects-carousel__snap-display"></span>
+            <div class="projects-carousel__buttons">
+                <button class="projects-carousel__prev btn btn-icon embla__prev tooltip tooltip-xl" data-tooltip="Anterior">
+                    <Image src={Arrow} alt="Arrow Icon" />
+                </button>
+                <button class="projects-carousel__next btn btn-icon embla__next tooltip tooltip-xl" data-tooltip="Siguiente">
+                    <Image src={Arrow} alt="Arrow Icon" />
+                </button>
+            </div>
         </div>
     </section>
 </Section>
@@ -136,8 +139,8 @@ const projectsCollection = (await getCollection("projects")).sort(
     }
 
     #ProjectsSection {
-        padding-bottom: 0.75rem;
-        gap: 3.5rem;    
+        padding-bottom: 1.25rem;
+        gap: 4.5rem;    
 
         .projects-carousel.embla {
             display: flex;            
@@ -147,30 +150,7 @@ const projectsCollection = (await getCollection("projects")).sort(
             position: relative;
             width: 100%;
             height: 100%;
-            --slide-spacing: 1.25rem;
-
-            .projects-carousel__buttons {
-                display: flex;
-                flex-direction: row;
-                gap: 0.25rem;
-                position: absolute;
-                top: -3rem;
-
-                .btn {
-                    padding: 1.25rem;
-                    width: 2rem;
-                    height: 2rem;
-                    border-radius: 100%;                    
-                }
-
-                .projects-carousel__prev img {
-                    transform: rotate(-90deg);
-                }
-
-                .projects-carousel__next img {
-                    transform: rotate(90deg);
-                }
-            }
+            --slide-spacing: 1.25rem;            
 
             .projects-carousel__container.embla__container {
                 padding: 0.2rem 1rem;
@@ -185,6 +165,51 @@ const projectsCollection = (await getCollection("projects")).sort(
 
                 .embla__slide.spot-1 {
                     margin-left: 0;
+                }
+            }
+
+            .projects-carousel__actions {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                width: 100%;
+                position: absolute;
+                top: -3rem;                
+
+                .projects-carousel__snap-display {
+                    background-color: var(--secondary-color);
+                    padding: 0.35rem 1rem;                    
+                    border: 1px solid var(--border-color);
+                    border-radius: 999px;
+                    color: var(--text-color);
+                    font-size: 1rem;
+                    font-weight: 400;
+                    margin-left: 0.5rem;
+                    user-select: none;
+                    opacity: 0;
+                    transition: all 250ms ease-in-out;
+                }
+
+                .projects-carousel__buttons {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 0.25rem;
+                    
+                    .btn {
+                        padding: 1.25rem;
+                        width: 2rem;
+                        height: 2rem;
+                        border-radius: 100%;                    
+                    }
+
+                    .projects-carousel__prev img {
+                        transform: rotate(-90deg);
+                    }
+
+                    .projects-carousel__next img {
+                        transform: rotate(90deg);
+                    }
                 }
             }
         }
@@ -241,7 +266,7 @@ const projectsCollection = (await getCollection("projects")).sort(
                     .carousel-btn {
                         position: absolute;                        
                         padding: 0;
-                        opacity: 25%;
+                        opacity: 0;
                         border: none;
                         background-color: transparent;
                     }
@@ -334,7 +359,7 @@ const projectsCollection = (await getCollection("projects")).sort(
                             padding: 0.4rem 0.7rem;                              
                             width: 1rem;
                             border-radius: 0.9rem;
-                            font-size: 0.7rem;
+                            font-size: 0.6rem;
                         }
                     }
                 }
@@ -363,14 +388,17 @@ const projectsCollection = (await getCollection("projects")).sort(
 </style>
 
 <script>
+import type { EmblaCarouselType } from 'embla-carousel'
 import EmblaCarousel from 'embla-carousel'
 import AutoPlay from 'embla-carousel-autoplay'
 
 // Projects carousel
 const wrapperNode = document.querySelector('.projects-carousel.embla') as Element
 const viewportNode = wrapperNode.querySelector('.projects-carousel__viewport.embla__viewport') as HTMLElement
+const snapDisplay = wrapperNode.querySelector('.projects-carousel__snap-display') as HTMLSpanElement
 const prevButtonNode = wrapperNode.querySelector('.projects-carousel__prev')
 const nextButtonNode = wrapperNode.querySelector('.projects-carousel__next')
+const slidesPerView = 3
 
 const emblaApi = EmblaCarousel(
     viewportNode, 
@@ -381,18 +409,19 @@ const emblaApi = EmblaCarousel(
           const target = evt.target as Element | null
           return !target?.closest('[data-no-drag]')
         }  
-    }, 
-    [AutoPlay({
-        active: true, 
-        delay: 15000,
-        stopOnInteraction: false,
-        stopOnMouseEnter: true
-    })]
-)
-emblaApi.plugins().autoplay?.play()
+    })
+snapDisplay.innerHTML = `3 / ${emblaApi.scrollSnapList().length + (slidesPerView - 1)}`
+snapDisplay.style.opacity = "1"
+
+const updateSnapDisplay = (emblaApi: EmblaCarouselType) => {    
+    const selectedSnap = emblaApi.selectedScrollSnap() + (slidesPerView - 1)
+    const snapCount = emblaApi.scrollSnapList().length + (slidesPerView - 1)
+    snapDisplay.innerHTML = `${selectedSnap + 1} / ${snapCount}`
+}  
 
 prevButtonNode?.addEventListener('click', () => emblaApi.scrollPrev())
 nextButtonNode?.addEventListener('click', () => emblaApi.scrollNext())
+emblaApi.on('select', updateSnapDisplay).on('reInit', updateSnapDisplay)  
 
 // Labels carousel
 const labelViewportNodes = document.querySelectorAll('.project-card .card__labels.embla__viewport')

@@ -12,7 +12,7 @@ stack: [
 ]
 data: {
     title: Control Entrada Sena,
-    repo: "https://github.com/GiovannyLG21/Agro360",
+    repo: "https://github.com/GiovannyLG21/ControlEntradaSENA",
     demo: "",
     labels: [
         "Sistema de gestión",

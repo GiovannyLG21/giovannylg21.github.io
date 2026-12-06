@@ -12,7 +12,7 @@ stack: [
 ]
 data: {
     title: InstecnicoApp,
-    repo: "https://github.com/yourusername/instecnicoapp",
+    repo: "https://github.com/GiovannyLG21/InstecnicoApp",
     demo: "",
     labels: [
         "Plataforma web",

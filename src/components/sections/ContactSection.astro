@@ -1,0 +1,439 @@
+---
+import { Image } from "astro:assets";
+import { socialLinks } from "@/content/data";
+import { LinkArrow } from "@/assets/icons.astro";
+---
+
+<article id="ContactSection" class="section">
+    <div class="content">
+        <section class="info scrollbar">
+            <header class="info__header">
+                <h1 class="info__title title">Trabajemos juntos</h1>
+                <div class="separator separator-x"></div>
+                <p class="info__text">
+                    Estoy abierto a oportunidades como desarrollador full stack
+                    con enfoque en backend. Si tu equipo busca a alguien que
+                    analice el problema antes de escribir código, me encantará
+                    conocer la vacante.
+                </p>
+            </header>
+            <div class="info__middle">
+                <div class="info__vignette-text">
+                    <span class="vignette"></span>
+                    <p>Disponible para trabajar</p>
+                </div>
+                <p class="info__soft-text">Remoto • Híbrido • Presencial</p>
+                <p class="info__normal-text">Popayán, Colombia • UTC-5</p>
+            </div>
+            <footer class="info__footer">
+                <p class="title">/ Hipervínculos De interés</p>
+                <ul class="info__links">
+                    {Object.entries(socialLinks).map((entries) => {
+                        const socialLink = entries[1];
+                        if (socialLink.name.toLowerCase() == "gmail") return;
+                        return (
+                            <li>
+                                <a
+                                    class="info__link"
+                                    href={socialLink.href}
+                                    target="_blank"
+                                >
+                                    <span>{socialLink.name}</span>
+                                    <Image src={LinkArrow} alt="Arrow Icon" />
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </footer>
+        </section>
+        <div class="separator"></div>
+        <section class="contact">
+            <div class="contact__email-container">
+                <p class="contact__email title">
+                    giovanny.softwaredev@gmail.com
+                </p>
+                <button class="btn contact__copy-button tooltip tooltip-xl tooltip-click" >
+                    Copiar
+                </button>
+            </div>
+            <div class="contact__form-container">
+                <form action="post">
+                    <div class="form-group scrollbar">
+                        <div class="input-group" data-id="name">
+                            <label for="name">Nombre</label>
+                            <p class="alert">Too small: expected string to have >=3 characters</p>
+                            <input
+                                id="name"
+                                type="text"
+                                name="name"
+                                autocomplete="name"
+                                placeholder="Tu nombre o equipo"
+                                required
+                            />                            
+                        </div>
+                        <div class="input-group" data-id="email">
+                            <label for="email">Correo electronico</label>
+                            <p class="alert"></p>
+                            <input
+                                id="email"
+                                type="email"
+                                name="email"
+                                autocomplete="email"
+                                placeholder="tucorreo@gmail.com"
+                                required
+                            />                            
+                        </div>
+                        <div class="input-group" data-id="message">
+                            <label for="message">Mensaje</label>                            
+                            <p class="alert"></p>
+                            <textarea
+                                id="message"
+                                name="message"
+                                rows="7"
+                                placeholder="Cuentame sobre la vacante..."
+                                required
+                            ></textarea>
+                        </div>
+                    </div>
+                    <footer>
+                        <p class="text">Respuesta en menos de 24 horas.</p>
+                        <button type="submit" class="btn">
+                            Enviar mensaje
+                        </button>
+                    </footer>
+                </form>
+            </div>
+        </section>
+    </div>
+</article>
+
+<style>
+    #ContactSection {
+        padding: 3rem 5rem;        
+        background-color: var(--secondary-color);      
+    }
+
+    #ContactSection::before {
+        content: "";
+        z-index: -1;
+        inset: 0;
+        position: absolute;
+        background-image: url(../../assets/section-background-2.jpg);
+        background-size: cover;
+        opacity: 6%;
+    }
+
+    #ContactSection .content {
+        flex-direction: row;
+        align-items: start;
+        justify-content: space-between;        
+        padding-top: 3rem;
+        gap: 2rem;
+        min-height: 0;
+
+        .title {
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .info > * {
+            width: 100%;
+            border-bottom: 2px solid var(--border-color);
+            padding-block: 2.5rem;
+        }
+
+        .info {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: start;
+            width: 100%;    
+            height: 100%;     
+            position: relative;              
+
+            .info__header {
+                display: flex;
+                flex-direction: column;
+                gap: 1.5rem;
+                padding-top: 0;
+
+                .separator-x {
+                    width: 3rem;
+                    height: 4px;
+                    border-radius: 999px;
+                    background-color: var(--accent-color);
+                }
+              
+                .info__text {
+                    width: 90%;
+                    font-weight: 200;
+                }
+            }
+
+            .info__middle {
+                display: flex;
+                flex-direction: column;
+                gap: 2rem;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+
+                .info__vignette-text {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    gap: 0.5rem;
+                    font-weight: 600;                                                            
+                    
+                    span {
+                        width: 0.5rem;
+                        height: 0.5rem;
+                        background-color: var(--accent-color);
+                        border-radius: 999px;
+                    }
+                }
+
+                .info__normal-text {
+                    font-weight: 400;
+                }
+
+                .info__soft-text {
+                    font-weight: 200;
+                }
+                
+            }
+
+            .info__footer {
+                display: flex;
+                flex-direction: column;
+                gap: 1.8rem;
+                border: 0;
+
+                .title {
+                    text-transform: uppercase;
+                    font-weight: 300;
+                    font-size: 0.95rem;
+                }
+
+                .info__links {
+                    display: flex;
+                    flex-direction: row;
+                    gap: 3rem;
+
+                    .info__link {
+                        display: flex;
+                        flex-direction: row;
+                        gap: 0.5rem;
+                        align-items: center;
+                        font-weight: 600;
+                        font-size: 0.9rem;
+                        text-transform: uppercase;
+                        transition: all 250ms ease;
+
+                        img {
+                            transition: all 250ms ease;
+                            opacity: 50%;
+                            width: 1em;
+                        }
+                    }
+
+                    .info__link:hover {
+                        color: var(--accent-color); 
+                        text-decoration: underline;                       
+
+                        img {
+                            opacity: 75%;
+                            transform: translate(2px, -3px);
+                        }
+                    }
+                }
+            }
+        }        
+
+        .separator {
+            height: 100%;
+        }
+
+        .contact {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: start;
+            gap: 2rem;
+            width: 100%;
+            height: 100%;
+
+            .contact__email-container {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                justify-content: start;
+                gap: 1rem;
+                width: 100%;
+                
+                .contact__email {
+                    font-size: 1.33rem;                    
+                }
+
+                .contact__copy-button {
+                    border-color: var(--accent-color);
+                    border-radius: 999px;
+                    padding: 0.3rem 0.6rem;
+                    font-size: 0.75rem;                    
+                }
+
+                .contact__copy-button:hover {
+                    box-shadow: 2px 2px 0 var(--accent-color);
+                    transform: scale(110%);
+                }
+            }     
+            
+            .contact__form-container {
+                border: 1.5px solid var(--border-color);
+                border-radius: 1rem;
+                isolation: isolate;
+                background-color: color-mix(in srgb, var(--primary-color) 15%, transparent);
+                backdrop-filter: blur(3px);
+                padding: 2.25rem 2.75rem;
+                width: 100%;
+                height: 100%;
+                box-sizing: border-box;
+                position: relative;
+                min-height: 0;             
+
+                footer {
+                    display: flex;
+                    flex-direction: row;
+                    align-items: center;
+                    justify-content: space-between;
+                    width: 100%;
+
+                    .text {
+                        font-size: 0.95rem;
+                    }
+                }
+            }
+        }
+    }    
+</style>
+
+<script>
+    import Swal from 'sweetalert2'
+    import z from 'astro/zod'
+
+    //Copy button
+    const copyButton = document.querySelector("#ContactSection .contact__copy-button")
+    const emailText = document.querySelector("#ContactSection .contact__email")?.textContent
+    
+    const copyTextFunc = async () => {
+        if(!emailText) return null
+        try {
+            await navigator.clipboard.writeText(emailText) 
+            copyButton?.setAttribute("data-tooltip", "Correo copiado al portapapeles")
+        } catch(error) {
+            copyButton?.setAttribute("data-tooltip", "Error al copiar el correo al portapapeles")
+        }
+        copyButton?.classList.add("tooltip-active")
+        setTimeout(()=> {
+            copyButton?.classList.remove("tooltip-active")            
+        }, 4000)
+    }
+    copyButton?.addEventListener('click', copyTextFunc)
+
+    // Contact form
+    const form = document.querySelector("#ContactSection .contact form") as HTMLFormElement
+    const formGroup = form.querySelector(".form-group") as HTMLDivElement
+    const inputGroups = form.querySelectorAll(".input-group")
+    const submitBtn = form.querySelector("button") as HTMLButtonElement        
+    // Alerts
+    const successAlert = Swal.mixin({
+        toast: true,
+        timer: 5000,
+        timerProgressBar: true,
+        theme: "dark",
+        position: "top-end",
+        showConfirmButton: false,
+        icon: "success",
+        title: "Mensaje enviado",
+        text: "¡Gracias! Me pondre en contacto con usted pronto."
+    })
+    const errorAlert = Swal.mixin({
+        toast: true,
+        timer: 5000,
+        timerProgressBar: true,
+        theme: "dark",
+        position: "top-end",
+        showConfirmButton: false,
+        icon: "error",
+        title: "Error al enviar el mensaje",
+        text: "Por favor, intentelo nuevamente."
+    })
+
+    const handleSubmit = async (e: Event) => {
+        e.preventDefault()
+        // Clean input alerts
+        inputGroups.forEach(group => { 
+            group.classList.remove("alert")
+            const alertElement = group.querySelector(".alert") as HTMLParagraphElement
+            alertElement.textContent = ""
+        })
+        const formData = new FormData(form)                
+        formData.append("access_key", import.meta.env.PUBLIC_WEB3FORMS_KEY); // Web3Forms key   
+        // Form comprobation
+        const data = Object.fromEntries(formData)
+        try {
+            const formSchema = z.object({
+                name: z
+                    .string({ error: "El nombre es requerido." })
+                    .min(3, { error: "El nombre debe tener minimo 3 caracteres." }),
+                email: z
+                    .email({ error: "Ingrese un correo valido." }),
+                message: z
+                    .string()
+                    .min(10, { error: "El mensaje debe tener minimo 10 caracteres." })
+            })
+            formSchema.parse(data)            
+        } catch (error) {            
+            if(error instanceof z.ZodError) {
+                formGroup.scrollTo(0, 0)
+                error.issues.forEach(error => {
+                    const inputId = String(error.path[0])
+                    const inputGroup = form.querySelector(`[data-id="${inputId}"]`)                    
+                    const inputAlert = form.querySelector(`[data-id="${inputId}"] .alert`) as HTMLParagraphElement
+
+                    inputGroup?.classList.add("alert")
+                    inputAlert.textContent = error.message
+                })    
+                return    
+            }
+        }
+        // Btn manage
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.classList.add('active')
+        submitBtn.textContent = "Enviando...";
+        submitBtn.disabled = true;
+                        
+        // Send form
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            });                
+
+            if (response.ok) {
+                successAlert.fire()
+                form.reset();
+            } else {
+                errorAlert.fire()
+            }
+        } catch (error) {
+            errorAlert.fire()
+        } finally {
+            submitBtn.classList.remove('active')
+            submitBtn.textContent = originalBtnText;
+            submitBtn.disabled = false;
+        }        
+    }
+
+    form?.addEventListener("submit", (e) => handleSubmit(e))
+</script>

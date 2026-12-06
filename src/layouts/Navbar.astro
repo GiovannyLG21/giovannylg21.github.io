@@ -12,20 +12,22 @@ const Sections = [
         name: "Mis Proyectos",
         href: "#ProjectsSection",
     },
-    // {
-    //     name: "Contacto",
-    //     href: "#",
-    // },
+    {
+        name: "Contacto",
+        href: "#ContactSection",
+        dot: true
+    },
 ];
 ---
 
 <nav class="nav-container">
-    <div class="navbar">
+    <div class="navbar border-animation transparent">
         <ul class="navbar__links">
             {Sections.map((section) => (
                 <li>
                     <a class="navbar-link" href={section.href}>
-                        <span>{section.name}</span>
+                        { section.dot && <span class="dot"></span> }
+                        {section.name}
                     </a>
                 </li>
             ))}
@@ -40,7 +42,7 @@ const Sections = [
         justify-content: center;
         align-items: center;
         position: fixed;
-        top: 1.75rem;
+        top: 2rem;
         z-index: 100;
         width: 100%;        
     }
@@ -53,6 +55,9 @@ const Sections = [
         border-radius: 2rem;
         background-color: color-mix(in srgb, var(--secondary-color) 25%, transparent);
         backdrop-filter: blur(4px);
+        transform: scale(0.9);
+        opacity: 50%;
+        transition: all 500ms ease-in-out;
 
         .navbar__links {
             display: flex;
@@ -62,6 +67,10 @@ const Sections = [
 
         .navbar-link {  
             display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
             padding: 0.65rem 0;          
             font-size: 0.95rem;
             transition: all 200ms ease-in-out;
@@ -71,5 +80,12 @@ const Sections = [
         .navbar-link:hover {
             font-weight: 500;
         }
+    }
+
+    .navbar:hover {
+        transform: scale(1);
+        opacity: 100%;
+        border-color: var(--hover-accent-border-color);
+        background: color-mix(in srgb, var(--secondary-color) 25%, transparent);
     }
 </style>
